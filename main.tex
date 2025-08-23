@@ -13,15 +13,19 @@
 
 \setlist{nosep}
 \renewcommand{\proofname}{\bf 证明}
+\numberwithin{equation}{section}
+\renewcommand{\theequation}{\arabic{equation}}
 
 \theoremstyle{plain}
 \newtheorem{thm}{定理}[chapter]
 \newtheorem{lem}[thm]{引理}
 \newtheorem*{cor*}{推论}
 \theoremstyle{definition}
-\newtheorem{ex}{练习}
+\newtheorem{ex}{练习}[chapter]
 \newtheorem*{eg*}{例}
 \renewcommand{\theex}{\arabic{ex}}
+\theoremstyle{remark}
+\newtheorem*{rem*}{评注}
 
 \title{代数与伽罗瓦理论}
 \author{Emil Artin著, Albert A.\ Blank记录}
@@ -43,9 +47,10 @@
 \input{editornote.tex}
 \thispagestyle{empty}
 
-%\tableofcontents
+\tableofcontents
 
 \mainmatter
 \input{group.tex}
+\input{ring.tex}
 
 \end{document}

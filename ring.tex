@@ -1,0 +1,435 @@
+% !TeX root = main.tex
+\chapter{环与域}
+
+在有关群的章节中, 我们把数在通常意义下乘法的某些性质分离出来并细致地进行考量.
+但是明显的, 群与群上乘法相较于数的乘法而言是一个过于一般的概念, 并且拥有更多的应用.
+现在我们的目的是定义一个包含数的一些常见性质 (例如加法、乘法以及之后涉及到的除法) 的结构.
+同时这些系统也保持了足够的一般性以得到更广泛的应用.
+首先考虑一个集合, 它的元素定义了称为``加法''与``乘法''的两种运算.
+
+\begin{eg*}
+    奇数与偶数的加法与乘法满足规律$\text{偶}+\text{奇}=\text{奇}$, $\text{偶}\times\text{偶}=\text{偶}$等.
+    加法与乘法在在奇数与偶数上的完整表现为\par
+    {
+	\centering
+	\begin{tabular}{c|cc}
+	    $+$ & $\text{偶}$ & $\text{奇}$ \\
+	    \hline
+	    $\text{偶}$ & $\text{偶}$ & $\text{奇}$ \\
+	    $\text{奇}$ & $\text{奇}$ & $\text{偶}$
+	\end{tabular}\quad
+	\begin{tabular}{c|cc}
+	    $\times$ & $\text{偶}$ & $\text{奇}$ \\
+	    \hline
+	    $\text{偶}$ & $\text{偶}$ & $\text{偶}$ \\
+	    $\text{奇}$ & $\text{偶}$ & $\text{奇}$
+	\end{tabular}\par
+    }
+    \noindent 如果将``偶数''替换为$0$, 将``奇数''替换为$1$, 那么这些表格与通常的加法表与乘法表相同, 只是增加一条特殊的规则$1+1=0$.
+\end{eg*}
+
+考虑一个在加法、乘法两种运算下封闭的集合$T$.
+由两个元素作加法得到的元素$a+b$称为\textbf{和}.
+我们假设
+\begin{itemize}
+    \item[(I)] $T$中的元素关于加法构成一个群.
+\end{itemize}
+
+\noindent 记这个加法群的单位元为$0$.
+元素$a$的逆元记作$-a$.
+基于习惯性的约定, 元素$a+(-b)$写作$a-b$.
+容易展示括号外的负号的使用规则:
+\begin{align*}
+    a-(b+c-d)&=a+(-(b+c+(-d)))\\
+	     &a+(-(-d)+(-c)+(-b))=a+d-c-b.
+\end{align*}
+注意到括号内的元素的顺序反过来了.
+如果交换律成立, 那么我们可以以任意顺序写这些元素.
+
+\begin{itemize}
+    \item[(II)] 分配律.
+	如果$a,b,c\in T$, 那么有
+	\begin{align}
+	    &a(b+c)=ab+ac\tag{a}\\
+	    &(b+c)a=ba+ca\tag{b}
+	\end{align}
+\end{itemize}
+
+考虑乘积$(a+b)(c+d)$, 先应用II(a)后应用II(b)我们得到
+\[(a+b)(c+d)=(a+b)c+(a+b)d=ac+bc+ad+bd\]
+然后先应用II(b)后应用II(a)我们得到
+\[(a+b)(c+d)=a(c+d)+b(c+d)=ac+ad+bc+bd.\]
+令这两个结果相等, 可以得出
+\[bc+ad=ad+bc.\]
+分配律可以推出能够表示为乘积的元素关于加法交换.
+因此仅有一些不能表示为乘积的元素---但这种情况极少发生---是关于加法不交换的.
+因此我们采用
+\begin{itemize}
+    \item[(I*)] $T$中的元素关于加法构成一个交换群.
+\end{itemize}
+而不是(I).
+
+现在我们考虑(II)的其他一些结果.
+我们有
+\[ab=a(b+0)=ab+a0\]
+从而对所有$a$都有$a0=0$.
+
+类似地, 我们可以证明
+\[0a=0.\]
+任何元素与零的乘积都是零.
+
+也可以证明乘法中负号的一般规则
+\[a(b+(-b))=\begin{cases}
+    a0=0\\
+    ab+a(-b)
+\end{cases}\]
+或者说$ab+a(-b)=0$.
+因此$a(-b)=-ab$.
+同理可证
+\[(-a)b=-ab.\]
+结合以上结果我们可以得到
+\[(-a)(-b)=-((-a)b)=-(-(ab))=ab.\]
+
+在某些文献中, 满足(I*)与(II)的集合$T$被称为一个\textbf{环}, 同时提到``结合环'', 即满足假设
+\begin{itemize}
+    \item[(III)] $a,b,c\in T\implies a(bc)=(ab)c$
+\end{itemize}
+的环.
+
+我们采用更惯常的用法, 定义\textbf{环}是在上述意义下构成``结合环''的一个集合.
+于是, 环是一个关于加法与乘法封闭、关于加法构成一个交换群并满足乘法分配律与乘法结合律的一个集合.
+
+\begin{eg*}
+    整数在通常的加法与满足任意两个元素的乘积为零的乘法下构成一个环.
+    任意一个交换群都可以通过这种方法提供一个环的例子.
+\end{eg*}
+
+我们同时也对具有除法性质---即关于乘法可逆---的环感兴趣.
+因此我们引入假设
+\begin{itemize}
+    \item[(IV)] 集合$T$除零以外关于乘法构成一个群.
+\end{itemize}
+此后乘法单位元记作$1$.
+一个满足(I), (II)及(IV)的集合$F$称为是一个\textbf{域}\footnote{译注: Artin在这里定义的代数结构按现在标准的术语为\emph{除环}. 我们依旧尊重原书的术语.}.
+于是一个域关于加法构成一个群, 满足乘法分配律, 同时除加法单位元外构成一个乘法群.
+显然(IV)推出(III).
+此外由于存在乘法单位元, 每一个元素都可以表示为乘积, (I*)在这个代数结构中成立.
+因此作为(II)的结果, 加法是交换的.
+由(IV)我们同时得到了``消去律''
+\[a\neq 0,b\neq 0\implies ab\neq 0\]
+因零不在乘法群之中.
+
+一个\textbf{交换域}是一个遵守乘法交换律的域.
+如果域是交换的, 采用分数记号会让事情变得很方便.
+我们用$a/b$表示$b^{-1}a$, 其中$b\neq 0$.
+于是$a/b=c/d\iff b^{-1}a=d^{-1}c\iff ad=bc$.
+这条规则立刻得到
+\[\frac{ca}{cb}=\frac{a}{b}.\]
+
+\begin{ex}
+    给出分数常规的加法、乘法以及取倒数的规则.
+\end{ex}
+
+\section{域上的线性方程}
+
+考虑$m$个$n$元线性方程构成的方程组
+\begin{equation}\begin{cases}
+    L_1=a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1 \\
+    L_2=a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2 \\
+    \vdots \\
+    L_m=a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n=b_m
+\end{cases}\label{eq:general linear equations}\end{equation}
+其中系数$a_{ik}$与$b_j$为域$F$中的元素.
+如果存在$c_1,c_2,\cdots,c_n\in F$使得每个$x_i$被$c_i$替换后方程组~\eqref{eq:general linear equations}~为真, 那么称方程组~\eqref{eq:general linear equations}~在$F$中有\textbf{解}.
+如果$b_j$全部为零, 那么称~\eqref{eq:general linear equations}~为齐次方程组.
+一个齐次方程组显然有\textbf{平凡}解, 即所有$x_i=0$.
+其它任何解都称为是非平凡的.
+
+\begin{thm}\label{thm:equation homogeneous}
+    如果$n>m$, $m$个$n$元齐次线性方程构成的方程组
+    \begin{equation}
+	L_i=a_{i1}x_1+a_{i2}x_2+\cdots+a_{in}x_n=0\ (i=1,2,\cdots,m)\label{eq:equation homogeneous}
+    \end{equation}
+    总有一个非平凡解.
+\end{thm}
+\begin{rem*}
+    要求方程齐次这一条件是必不可少的.
+    比方说, 方程组
+    \[x+y+z=1,\ x+y+z=0,\]
+    不可能在$F$中有解.
+\end{rem*}
+\begin{proof}
+    我们对$m$用归纳法.
+    \begin{enumerate}[(1)]
+	\item 如果$m=0$, 那么定理一定成立. 因为此时我们有$n>0$个未知数却没有条件限制它们. 我们可以取全部的$x_i=1$.
+	\item 假设定理对方程数少于$m$的方程组成立.
+    \end{enumerate}
+
+    \textit{情况}1.\ 所有$a_{ik}=0$. 此时定理成立, 因为我们可以取所有的$x_i=1$.
+
+    \textit{情况}2.\ 存在非零的系数.
+    由于交换$x_i$与方程的顺序不会改变解的存在性, 不妨设$a_{11}\neq 0$.
+    我们取$a_{11}=1$, 不然的话我们可以左乘$a_{11}^{-1}$.
+    我们考察方程组
+    \begin{equation}
+	\begin{cases}
+	    L_1=0 \\
+	    L_2-a_{21}L_1=0 \\
+	    \vdots\\
+	    L_m-a_{m1}L_1=0
+	\end{cases}\label{eq:equation reduced}
+    \end{equation}
+    它由在~\eqref{eq:equation homogeneous}~的后$m-1$个方程中``消去''变量$x_1$得到.
+    方程组~\eqref{eq:equation homogeneous}~的一个解一定是方程组~\eqref{eq:equation reduced}~的一个解.
+    反过来方程组~\eqref{eq:equation reduced}~的一个解也是方程组~\eqref{eq:equation homogeneous}~的一个解, 这是因为这个解一定满足$L_1=0$.
+    因此只需证明~\eqref{eq:equation reduced}~有非平凡解.
+
+    方程组
+    \begin{equation}
+	\begin{cases}
+	    L_2-a_{21}L_1=0\\
+	    \vdots\\
+	    L_m-a_{m1}L_1=0
+	\end{cases}\tag{3'}
+    \end{equation}
+    实质上是由$m-1$个以$x_2,x_3,\cdots,x_n$为未知数的$n-1$元方程构成的方程组.
+    由归纳假设, 这个方程组有一个非平凡解.
+    我们可以通过用这个解替换第一个方程来得到$x_1$, 从而完成~\eqref{eq:equation homogeneous}~的解.
+    当系数乘在右边时, 定理的证明不会有任何改变.
+\end{proof}
+
+\begin{ex}
+    通过与定理~\ref{thm:equation homogeneous}~类似的归纳法证明:\footnote{译注: 译者没有搞明白这道习题究竟是想让我们证明定理~\ref{thm:equation homogeneous}~右乘的情况还是定理~\ref{thm:equation inhomogeneous}.}
+\end{ex}
+
+\begin{thm}\label{thm:equation inhomogeneous}
+    由$n$个$n$元方程构成的方程组
+    \begin{equation}\begin{cases}
+	L_1=a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=b_1 \\
+	L_2=a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=b_2 \\
+	\vdots \\
+	L_n=a_{n1}x_1+a_{n2}x_2+\cdots+a_{nn}x_n=b_n
+    \end{cases}\notag\end{equation}
+    对任取的$b_1,b_2,\cdots,b_n\in F$有解当且仅当齐次方程组
+    \begin{equation}\begin{cases}
+	L_1=a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n=0 \\
+	L_2=a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n=0 \\
+	\vdots \\
+	L_n=a_{n1}x_1+a_{n2}x_2+\cdots+a_{nn}x_n=0
+    \end{cases}\notag\end{equation}
+    只有平凡解.
+\end{thm}
+
+\begin{eg*}
+    多项式插值.
+
+    可以适当地选取一个次数$\leq n-1$的多项式
+    \[f(x)=c_0+c_1x+\cdots+c_{n-1}x^{n-1}\]
+    的系数, 使得它们满足一个关于$c_i$的线性方程组
+    \[\begin{cases}
+	f(x_1)=\beta_1\\
+	f(x_2)=\beta_2\\
+	\vdots\\
+	f(x_n)=\beta_n
+    \end{cases},\ \text{对}\,i\neq j\,\text{有}\,x_i\neq x_j,\]
+    其中$x_1,x_2,\cdots,x_n,\beta_1,\beta_2,\cdots,\beta_n$是预先给定的数.
+    这可由如下事实得到: 齐次线性方程组
+    \begin{gather*}
+	f(x_1)=0\\
+	f(x_2)=0\\
+	\vdots\\
+	f(x_n)=0
+    \end{gather*}
+    只有平凡解, 因为不存在次数小于$n$的多项式\footnote{译注: 这里应该要求非零.}有$n$个不同的根.
+\end{eg*}
+
+\section{向量空间}
+
+域$F$上的 (左) \textbf{向量空间}$V$是一个加法交换群.
+它的元素被称为\textbf{向量}.
+记这个群的单位元为$0$.
+存在一个运算, 它将任意的$a\in F$, $A\in V$映为一个乘积$aA=B\in V$.
+我们要求这个运算满足以下假设:
+\begin{gather}
+    a(bA)=(ab)A \tag{A} \\
+    (a+b)A=aA+bA \tag{B} \\
+    a(A+B)=aA+aB \tag{C} \\
+    1\cdot A=A \tag{D}
+\end{gather}
+最后一个假设并不是其他三个的推论, 因为我们可以将所有乘积定义为$aA=0$并且(A), (B)及(C)成立.
+
+\begin{ex}
+    证明: (a) $a0=0$, (b) $0\cdot a=0$, (c) $-A=(-1)\cdot A$.
+\end{ex}
+
+\begin{enumerate}[(a)]
+    \item 我们有
+	\[a0+a0=a(0+0)=a0.\]
+	两侧同时加上$-a0$可以得到
+	\[a0=0.\]
+    \item 类似的,
+	\[0A+0A=(0+0)A=0A.\]
+	两侧同时加上$-0A$给出
+	\[0A=0.\]
+    \item 由$(1-1)A=0A=0$可知
+	\[1A+(-1)A=0,\]
+	换言之$(-1)A$是$A$的逆, 即
+	\[(-1)A=-A.\]
+\end{enumerate}
+
+通过这些结果我们可以证明若$aA=0$, 则$a=0$或$A=0$.
+如果$a\neq 0$, 那么由$aA=0$可以得到
+\[a^{-1}(aA)=0=(a^{-1}a)A=A.\]
+从而$A=0$.
+
+$n$个向量$A_1,A_2,\cdots,A_n$被称为是\textbf{线性相关}的, 如果存在不全为零的$x_1,x_2,\cdots,x_n\in F$使得
+\begin{equation}
+    x_1A_1+x_2A_2+\cdots+x_nA_n=0.\label{eq:dependence}
+\end{equation}
+取$n=1$.
+给定一个向量$A_1$, 如果$F$中存在$x\neq 0$使得$xA=0$, 即$A=0$, 那么称它是线性相关的.
+如果这个向量非零, 那么它是无关的.
+假设~\eqref{eq:dependence}~对非平凡的$x_i$成立, 那么我们有比方说$x_n\neq 0$.
+可以写
+\[A_n=-x_n^{-1}x_1A_1-x_n^{-1}x_2A_2-\cdots-x_n^{-1}x_{n-1}A_{n-1}.\]
+形如
+\[c_1A_1+c_2A_2+\cdots+c_nA_n\]
+的和式称为向量$A_1,A_2,\cdots,A_n$的\textbf{线性组合}.
+关于$n$个向量线性相关的断语等价于它们中的一个可以表示为其他向量的线性组合的断语.\footnote{译注: Artin没有在此显式地给出线性无关的定义, 但读者应该能推理出线性无关就是线性相关的反面, 不是线性相关的向量组就称为线性无关.}
+
+向量空间$V$的维数是$V$中线性无关的向量的最大的数量.
+如果最大值不存在, 那么称$V$的维数为无穷.
+
+\begin{eg*}
+    多项式构成实数域上的一个向量空间.
+    特别地, 多项式$1,x,\cdots,x^n$线性无关.
+    显然全体多项式构成的向量空间是无穷维的.
+\end{eg*}
+
+定义没有给出任何一点关于如何得到给定向量空间的维数的提示.
+为了解决这个问题, 我们引入
+\begin{thm}\label{thm:dependence}
+    给定$n$个向量$A_1,A_2,\cdots,A_n\in V$, 如果$B_1,B_2,\cdots,B_m$是$A_i$的线性组合 ($m>n$), 那么$B_j$线性相关.
+\end{thm}
+\begin{proof}
+    \setcounter{equation}{0}
+    给定线性组合
+    \begin{equation}
+	\begin{cases}
+	    B_1=a_{11}A_1+a_{12}A_2+\cdots+a_{1n}A_n\\
+	    B_2=a_{21}A_1+a_{22}A_2+\cdots+a_{2n}A_n\\
+	    \vdots \\
+	    B_m=a_{m1}A_1+a_{m2}A_2+\cdots+a_{mn}A_n.
+	\end{cases}\label{eq:linear combination 1}
+    \end{equation}
+    为了证明这个定理, 我们需要找到$x_j\in F$使得
+    \begin{equation}
+	x_1B_1+x_2B_2+\cdots+x_mB_m=0,\label{eq:linear combination 2}
+    \end{equation}
+    其中$x_j$不全为零.
+    结合~\eqref{eq:linear combination 1}~与~\eqref{eq:linear combination 2}~可以得到
+    \[\sum_{j=1}^mx_jB_j=L_1A_1+L_2A_2+\cdots+L_nA_n=0\]
+    其中
+    \begin{equation}
+	\begin{cases}
+	    L_1=x_1a_{11}+x_2a_{21}+\cdots+x_ma_{m1}\\
+	    L_2=x_1a_{12}+x_2a_{22}+\cdots+x_ma_{m2}\\
+	    \vdots \\
+	    L_n=x_1a_{1n}+x_2a_{2n}+\cdots+x_ma_{mn}.
+	\end{cases}
+    \end{equation}
+    只需找到非平凡的$x_j$使得所有的$L_i=0$.
+    由于$m>n$, 根据定理~\ref{thm:equation homogeneous}, 由$n$个$m$元方程构成的方程组一定有一个非平凡解.
+    从而有不全为零的$x_i$使得~\eqref{eq:linear combination 2}~成立, 因此定理得证.
+\end{proof}
+
+\begin{cor*}
+    如果向量空间$V$中任意一个元素都是给定的$n$个元素的线性组合, 那么$V$的维数小于或等于$n$.
+\end{cor*}
+
+如果一个向量空间$V$的每一个向量$B\in V$都是给定向量$A_1,A_2,\cdots,A_n\in V$的线性组合, 那么我们说$V$由这些向量\textbf{生成}.
+
+\begin{thm}\label{thm:dimension}
+    如果$V$由$n$个线性无关的向量生成, 那么$V$的维数$N_V$恰好等于$n$.
+\end{thm}
+
+由定理~\ref{thm:dependence}~的推论, 我们有$N_V\leq n$.
+但$V$中存在$n$个线性无关的向量 (如$A_1,A_2,\cdots,A_n$), 且$N_V$是$V$中线性无关的向量的最大个数, 所以$N_V\geq n$.
+因此$N_V=n$.
+
+\begin{thm}
+    如果向量空间$V$具有有限维数$n$, 那么$V$中存在$n$个线性无关的向量生成整个空间.
+\end{thm}
+\begin{proof}
+    如果$V$的维数为$n$, 那么$V$包含一个$n$个元素的线性无关的向量构成的集合; 称其为$A_1,A_2,\cdots,A_n$.
+    $n+1$个向量$B,A_1,A_2,\cdots,A_n$线性相关, 因为$n$是线性无关的向量的最大数量.
+    因此存在不全为零的$x_i\in F$使得
+    \[x_0B+x_1A_1+\cdots+x_nA_n=0.\]
+    由此可知$x_0\neq 0$; 否则就有$x_1A_1+x_2A_2+\cdots+x_nA_n=0$, 其中$x_1,x_2,\cdots,x_n$不全为零.
+    然而$A_i$是线性无关的.
+    这便排除了$x_0=0$的可能性.
+    由$x_0\neq 0$我们可以立刻知道$B$是$A_i$的线性组合.
+    我们事实上证明了$V$中\emph{任意}$n$个线性无关的向量都生成整个空间.
+\end{proof}
+
+如果$W$是一个有限维向量空间$V$的子空间, 那么显然$W$的维数不超过$V$的维数.
+更准确地说, 我们有
+
+\begin{cor*}
+    如果$W$是$V$的子空间且$W$的维数与$V$相等, 那么$W=V$.
+\end{cor*}
+\begin{proof}
+    令$W$的维数为$n$.
+    那么存在$W$中$n$个线性无关的向量生成$W$.
+    但由定理证明中的最后一个断语, 这些向量同时也一定生成$V$.
+    因此$W=V$.
+\end{proof}
+
+给定一个域$F$与一个数$n$, 我们可以构造由$F$中的元素构成的所有有序$n$元组构成的$F$上的向量空间$V_n$.
+如果
+\begin{gather*}
+    A=(a_1,a_2,\cdots,a_n),\ a_i\in F,\\
+    B=(b_1,b_2,\cdots,b_n),\ b_i\in F,
+\end{gather*}
+我们定义
+\begin{gather*}
+    A+B=(a_1+b_1,a_2+b_2,\cdots,a_n+b_n),\\
+    aA=(aa_1,aa_2,\cdots,aa_n).
+\end{gather*}
+
+\begin{ex}
+    验证$V_n$满足向量空间的假设.
+\end{ex}
+
+空间$V_n$的维数容易看出是$n$.
+由$0=(0,0,\cdots,0)$可以得出以下$n$个向量
+\begin{gather*}
+    U_1=(1,0,0,0,\cdots,0),\\
+    U_2=(0,1,0,0,\cdots,0),\\
+    \vdots\\
+    U_n=(0,0,\cdots,0,0,1),
+\end{gather*}
+线性无关, 因
+\[\sum_{i=1}^nc_iU_i=(c_1,c_2,\cdots,c_n)\]
+非零, 除非所有的$c_i$都是零.
+除此以外, 这$n$个向量还生成$V$, 因为任意向量$(c_1,c_2,\cdots,c_n)\in V$都可以表示为线性组合$\sum_{i=1}^nc_iU_i$.
+结果由定理~\ref{thm:dimension}~得到.
+
+\begin{ex}
+    证明域$F$上任意有限维数$n$的向量空间都同构于$V_n$.
+    我们称``$V$同构于$V_n$''是指$V$在本质上与$V_n$有相同的结构.
+    换句话说, 一个空间中的每一个元素都对应了另一个空间中的一个在向量运算下与其表现模式完全相同的元素.
+    这个概念在之后会被更精确地处理.
+\end{ex}
+
+在$V_n$中考虑方程
+\setcounter{equation}{0}
+\begin{equation}
+    x_1A_1+x_2A_2+\cdots+x_nA_n=B.\label{eq:Vn}
+\end{equation}
+让等式左侧的分量等于等式右侧对应的分量, 我们像在定理~\ref{thm:equation inhomogeneous}~中一样得到$n$个$n$元线性方程.
+方程~\eqref{eq:Vn}~对任意$B\in V_n$有解当且仅当$A_i$线性无关, 从而生成$V_n$.
+但这等价于齐次方程
+\[x_1A_1+x_2A_2+\cdots+x_nA_n=0\]
+只有平凡解, 全部$x_i=0$.
+对分量来说这正好是定理~\ref{thm:equation inhomogeneous}~的陈述.
