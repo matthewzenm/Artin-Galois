@@ -1,0 +1,98 @@
+\chapter{群}
+
+我们关心包含对象$a,b,c,\cdots$的集合$G$, 这些对象被称为元素.
+我们用符号$a\in G$表示``$a$是$G$的一个元素''.
+假设有一个称为``乘法''的运算, 它将$G$中对象$a,b$的有序对关联到它们的\textbf{乘积}$a\cdot b$ (或简记为$ab$).
+要求$G$关于乘法\textbf{封闭}是有益的, 即
+\begin{itemize}
+    \item[(1)] 如果$a,b\in G$, 那么$a\cdot b\in G$.
+\end{itemize}
+\begin{eg*}
+    \begin{enumerate}[(a)]
+	\item 设$G$是正整数构成的集合.
+	    如果在$G$中取``乘法''为减法, 那么$G$显然不是封闭的, 例如$3\cdot 5=3-5=-2$.
+	    如果取最大公因子作为我们的乘法, 那么封闭性显然成立.
+	\item 取$G$为一元函数构成的集合.
+	    如果$f(x),g(x)\in G$, 定义$f(x)\cdot g(x)=f(g(x))$, 例如$e^x\cdot\log{x}=e^{\log{x}}=x$.
+    \end{enumerate}
+\end{eg*}
+
+\begin{ex}
+    写出以下函数构成的集合的乘法表, 并据此证明乘法的封闭性.
+    \begin{gather*}
+	f_1=x,\ f_2=\frac{1}{x},\ f_3=1-x,\\
+	f_4=\frac{1}{1-x},\ f_5=\frac{x}{x-1},\ f_6=\frac{x-1}{x}.
+    \end{gather*}
+\end{ex}
+\begin{proof}[\bf 解答]
+    我们有\par
+    {\centering
+    \begin{tabular}{c|cccccc}
+	\ & $f_1$ & $f_2$ & $f_3$ & $f_4$ & $f_5$ & $f_6$ \\
+	\hline
+	$f_1$ & $f_1$ & $f_2$ & $f_3$ & $f_4$ & $f_5$ & $f_6$ \\
+	$f_2$ & $f_2$ & $f_1$ & $f_4$ & $f_3$ & $f_6$ & $f_5$ \\
+	$f_3$ & $f_3$ & $f_6$ & $f_1$ & $f_5$ & $f_4$ & $f_2$ \\
+	$f_4$ & $f_4$ & $f_5$ & $f_2$ & $f_6$ & $f_3$ & $f_1$ \\
+	$f_5$ & $f_5$ & $f_4$ & $f_6$ & $f_2$ & $f_1$ & $f_3$ \\
+	$f_6$ & $f_6$ & $f_3$ & $f_5$ & $f_1$ & $f_2$ & $f_4$
+    \end{tabular}\par}
+    其中$f_i\cdot f_j$列于第$i$行第$j$列.
+\end{proof}
+
+我们进一步地要求乘法满足\textbf{结合律}.
+\begin{itemize}
+    \item[(2)] 如果$a,b,c\in G$, 那么有$(ab)c=a(bc)$.
+	这是一个相当强的条件.
+	一般来说结合律不总是成立, 比方说考虑整数减法.
+	不过对如上所述的一元函数而言, 结合律是成立的.
+	如果$f(x),g(h),h(x)$是三个函数, 我们有
+	\[(fg)h=f(g(h(x)))=f(gh).\]
+\end{itemize}
+
+\begin{ex}
+    试用~(2)~得到四个元素的结合律, 即证明按给定顺序排列四个元素时, 可能的五种乘积全部相等.
+    进一步地, 尝试确定$n$个元素在给定线性顺序下可能的乘积的种数.
+    例如, 对排列好的元素$a_1,a_2,a_3,a_4$, 它们可能的乘积有$(a_1a_2)(a_3a_4),a_1(a_2(a_3a_4))$等等.
+    \textit{提示}: 设$\alpha_n$为乘积$a_1,\cdots,a_n$的种类数.
+    为$\alpha_n$寻找一个递推公式, 然后利用Lagrange生成函数
+    \[f(x)=\alpha_1x+\alpha_2x^2+\cdots+\alpha_nx^n+\cdots.\]
+\end{ex}
+
+\begin{ex}\label{ex:n associative}
+    $n$个元素的结合律断言: 按照给定顺序写下来的$n$个元素$a_1,a_2,\cdots,a_n$的所有可能乘积都给出相同结果.
+    请仅使用~(2)~(三个元素的结合律) 证明任意多个元素的结合律.
+\end{ex}
+\begin{proof}[\bf 练习~\ref{ex:n associative}~的证明]
+    我们假设结合律对$m$个因子 ($m\leq n$) 的所有乘积成立, 并说明这可以得到结合律对$n+1$的情况成立.
+    考虑$\prod_{k=1}^{n+1}a_k$这一特殊的乘积, 它由连续地在右侧乘上一个因子得到, 即
+    \begin{align*}
+	&\prod_{k=1}^1a_k=a_1,\\
+	&\prod_{k=1}^{n+1}a_k=\left(\prod_{k=1}^na_k\right)a_{n+1}.
+    \end{align*}
+    设$P_{n+1}$是$n+1$个元素$a_1,a_2,\cdots,a_{n+1}$按给定方式排列下的任意一个乘积.
+    由于$P_{n+1}$是至少做了一次乘法后的结果, 我们可以写
+    \[P_{n+1}=P_1^mP_{m+1}^{n+1},\quad 1\leq m\leq n,\]
+    其中$P_1^m$元素$a_1,a_2,\cdots,a_m$在原顺序下的某个乘积, $P_{m+1}^{n+1}$则是其余元素$a_{m+1},a_{m+2},\cdots,a_{n+1}$在原顺序下的某个乘积.
+    由归纳假设, 对所有满足$\nu-\mu+1\leq n$的$\mu,\nu$, 我们有
+    \[P_\mu^\nu=\sum_{k=\mu}^\nu a_k\]
+    成立.
+    特别地, 我们有
+    \begin{align*}
+	P_{n+1}=\left(\prod_{j=1}^ma_j\right)\left(\prod_{k=m+1}^{n+1}a_k\right)&=\prod_{j=1}^ma_j\cdot\left(\left(\prod_{k=m+1}^na_k\right)\cdot a_{n+1}\right)\\
+										&=\left(\prod_{j=1}^ma_j\prod_{k=m+1}^na_k\right)\cdot a_{n+1}\\
+										&=\left(\prod_{k=1}^na_k\right)\cdot a_{n+1}=\prod_{k=1}^{n+1}a_k,
+    \end{align*}
+    其中每一步都是~(2)~的简单应用.
+\end{proof}
+
+\section{群的概念}
+
+如果一个集合$G$满足以下条件:
+\begin{enumerate}[(1)]
+    \item \textit{封闭性}. 存在一个称为乘法的运算, 它将任意有序对$a,b\in G$映至乘积$ab\in G$;
+\item \textit{结合律}. 如果$a,b,c\in G$, 那么$(ab)c=a(bc)$;
+    \item \textit{单位元}. 存在一个$e\in G$, 称为 (左) \textbf{单位元}, 满足对任意$a\in G$有$ea=a$;
+    \item \textit{逆元}. 对每一个$a\in G$, 存在$a^{-1}\in G$, 称为$a$的 (左) \textbf{逆元}, 满足$a^{-1}a=e$,
+\end{enumerate}
+那么称其为一个\textbf{群}.

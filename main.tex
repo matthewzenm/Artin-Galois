@@ -1,0 +1,50 @@
+% !TeX program = xelatex
+\documentclass{ctexbook}
+
+\usepackage[paper=a4paper]{geometry}
+\usepackage[leqno]{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[shortlabels]{enumitem}
+\usepackage[colorlinks]{hyperref}
+
+\setlist{nosep}
+\renewcommand{\proofname}{\bf 证明}
+
+\theoremstyle{plain}
+\newtheorem{thm}{定理}[chapter]
+\newtheorem{lem}[thm]{引理}
+\newtheorem*{cor*}{推论}
+\theoremstyle{definition}
+\newtheorem{ex}{练习}
+\newtheorem*{eg*}{例}
+\renewcommand{\theex}{\arabic{ex}}
+
+\title{代数与伽罗瓦理论}
+\author{Emil Artin著, Albert A.\ Blank记录}
+\date{2025年8月译本}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\thispagestyle{empty}
+\vspace*{8cm}
+\begin{center}
+    \setlength{\parindent}{0em}
+    译者@Alkali碱 (\href{https://github.com/matthewzenm}{GitHub})\par
+    美国数学会版权所有, 译本仅供学习交流使用.
+\end{center}
+\newpage
+
+\input{editornote.tex}
+\thispagestyle{empty}
+
+%\tableofcontents
+
+\mainmatter
+\input{group.tex}
+
+\end{document}
